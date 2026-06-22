@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Website Login</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial;
+    background:linear-gradient(45deg,#74ebd5,#9face6);
+}
+.login-box{
+    background:white;
+    width:300px;
+    padding:30px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 0 20px gray;
+    animation:slide 1s;
+}
+@keyframes slide{
+    from{transform:translateY(-100px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+input{
+    width:90%;
+    padding:10px;
+    margin:10px;
+}
+button{
+    padding:10px 30px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+button:hover{
+    transform:scale(1.1);
+    transition:0.3s;
+}
+#welcome{
+    display:none;
+    text-align:center;
+    animation:zoom 1.5s;
+}
+#welcome h1{
+    color:green;
+    font-size:40px;
+}
+@keyframes zoom{
+    from{transform:scale(0);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<div class="login-box" id="login">
+<h2>Login</h2>
+<input type="text" id="username" placeholder="Enter Username">
+<input type="password" id="password" placeholder="Enter Password">
+<br>
+<button onclick="checkLogin()">Login</button>
+<p id="message"></p>
+</div>
+
+<div id="welcome">
+<h1>Welcome to my website 🎉</h1>
+<p>You have successfully logged in</p>
+</div>
+
+<script>
+function checkLogin(){
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(user=="srinu" && pass=="srinu123"){
+document.getElementById("login").style.display="none";
+document.getElementById("welcome").style.display="block";
+}
+else{
+document.getElementById("message").innerHTML="Invalid Username or Password";
+document.getElementById("message").style.color="red";
+}
+}
+</script>
+
+</body>
+</html>
